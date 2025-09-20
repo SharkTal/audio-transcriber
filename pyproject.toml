@@ -1,0 +1,68 @@
+[project]
+name = "speech-lab2"
+version = "1.0.0"
+description = "音频转录字幕生成器 - 使用OpenAI Whisper API"
+authors = [
+    {name = "AI Assistant", email = "assistant@example.com"}
+]
+readme = "README.md"
+requires-python = ">=3.7"
+dependencies = [
+    "openai>=1.0.0",
+    "pydub>=0.25.0",
+    "requests>=2.25.0",
+]
+keywords = ["audio", "transcription", "subtitle", "openai", "whisper"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.7",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=6.0",
+    "pytest-cov>=2.0",
+    "black>=22.0",
+    "flake8>=4.0",
+]
+
+[project.scripts]
+transcribe-audio = "audio_transcriber:main"
+process-audio = "audio_processor:main"
+generate-subtitle = "subtitle_generator:main"
+
+[build-system]
+requires = ["setuptools>=45", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.black]
+line-length = 88
+target-version = ['py37']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = "test_*.py"
+python_classes = "Test*"
+python_functions = "test_*"
+addopts = "-v --cov=. --cov-report=html --cov-report=term-missing"
